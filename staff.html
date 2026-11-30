@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>東河雅集工作人員回饋｜淨善樂人</title>
+<style>
+  :root{--bg:#1b1718;--card:#262021;--line:#4a3e33;--gold:#d9b184;--text:#f4eee6;--sub:#c3b8ab;--seal:#e60012}
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--text);font:17px/1.75 "Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif}
+  main{max-width:600px;margin:0 auto;padding:24px 16px 40px}
+  header{text-align:center;padding:8px 0 18px;border-bottom:1px solid var(--line)}
+  .brand{color:var(--sub);font-size:14px;letter-spacing:.3em;margin:0}
+  h1{font-family:"Noto Serif TC","PMingLiU",serif;color:var(--gold);font-size:25px;line-height:1.5;margin:8px 0 0}
+  h1 span{display:inline-block}
+  .intro p{margin:14px 0 0}
+  .notice{border:1px dashed var(--gold);border-radius:10px;padding:10px 14px;margin:16px 0 0;font-size:15px}
+  fieldset{border:1px solid var(--line);background:var(--card);border-radius:14px;margin:18px 0 0;padding:6px 14px 14px;min-width:0}
+  legend{float:left;width:100%;padding:8px 0 6px;font-weight:700;color:var(--gold)}
+  legend small{display:block;font-weight:400;color:var(--sub);font-size:14px}
+  .opts{clear:both;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+  .opts.one{grid-template-columns:1fr}
+  label.opt{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer}
+  label.opt:has(input:checked){border-color:var(--gold);background:#3a2f24}
+  label.opt input{width:20px;height:20px;flex:none;margin:0;accent-color:var(--gold)}
+  .more{display:block;margin-top:12px;font-size:15px;color:var(--sub)}
+  textarea{display:block;width:100%;margin-top:6px;min-height:76px;padding:10px 12px;font:inherit;font-size:16px;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:10px;resize:vertical}
+  :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .hp{position:absolute;left:-9999px}
+  .privacy{color:var(--sub);font-size:14px;margin:18px 0 0}
+  button{display:block;width:100%;min-height:52px;margin-top:14px;font:inherit;font-weight:700;border-radius:12px;border:0;background:var(--gold);color:#221b14;cursor:pointer}
+  button:disabled{opacity:.6;cursor:wait}
+  button.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+  #msg{margin-top:12px;white-space:pre-wrap}
+  #done{text-align:center;padding:48px 0}
+  footer{text-align:center;color:var(--sub);font-size:13px;margin-top:30px;letter-spacing:.08em}
+  [hidden]{display:none!important}
+  .opt.wide{grid-column:1/-1}
+  @media (max-width:759px){label.opt{padding:8px 10px;gap:8px;font-size:16px}}
+  @media (max-width:374px){label.opt{padding:8px 6px;gap:6px;font-size:15px}}
+  h2{font-size:18px;color:var(--gold);margin:22px 0 0;letter-spacing:.06em}
+  h3{clear:both;font-size:17px;margin:12px 0 0;padding-top:8px;border-top:1px solid var(--line)}
+  fieldset>legend+*{clear:both}
+  .sub{clear:both;margin:12px 0 6px;font-size:15px}
+  .sub small{margin-left:8px;color:var(--sub)}
+  /* 寬螢幕雙欄：題號由左到右、由上到下；手機維持單欄 */
+  @media (min-width:760px){
+    main{max-width:1120px;padding:12px 20px 20px}
+    header{padding:0 0 10px}
+    h1{font-size:23px;margin-top:2px}
+    header h1 br{display:none}
+    .intro{display:grid;grid-template-columns:1fr 1fr;column-gap:24px;font-size:16px}
+    .intro p{margin-top:8px}
+    .questions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}
+    .questions>fieldset{margin-top:12px;padding-bottom:12px}
+    .opts{grid-template-columns:repeat(auto-fit,minmax(158px,1fr))}
+    .opts.one{grid-template-columns:repeat(auto-fit,minmax(194px,1fr))}
+    label.opt{padding:6px 10px;gap:8px}
+    .more{margin-top:8px}
+    textarea{min-height:56px}
+    .questions>h2,.questions>.submit{grid-column:1/-1}
+    .submit{padding-top:12px}
+    .submit .privacy{margin-top:0}
+    footer{margin-top:14px}
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="brand">淨善樂人</p>
+    <h1><span>《茶樂潤心．</span><span>身心共好雅集》</span><br>工作人員回饋</h1>
+  </header>
+
+  <form id="form" novalidate>
+    <div class="intro">
+      <p>親愛的淨善樂人夥伴，東河這一趟，辛苦了，謝謝你。🙏</p>
+      <p>忙著照顧大家的你，也值得被好好聽見。</p>
+      <p>哪裡順、哪裡卡、下次想怎麼改，都請放心說。</p>
+      <p>分兩部分、共 7 題。不用寫名字，想跳過就跳過；若想引用，我們會先問過你。</p>
+    </div>
+    <p class="notice" id="preview" hidden>預覽模式：收件功能尚未設定，現在按送出不會寄出任何資料。</p>
+
+    <div class="questions">
+    <h2>第一部分｜活動元素</h2>
+    <fieldset>
+      <legend>1. 音樂（歌曲）</legend>
+      <p class="sub" id="l_m_rate">整體感覺<small>選一個</small></p>
+      <div class="opts" role="radiogroup" aria-labelledby="l_m_rate" data-key="m_rate">
+        <label class="opt"><input type="radio" name="m_rate" value="很合適">很合適</label>
+        <label class="opt"><input type="radio" name="m_rate" value="大致合適">大致合適</label>
+        <label class="opt"><input type="radio" name="m_rate" value="還可以">還可以</label>
+        <label class="opt"><input type="radio" name="m_rate" value="需要調整">需要調整</label>
+        <label class="opt"><input type="radio" name="m_rate" value="很需要調整">很需要調整</label>
+        <label class="opt wide"><input type="radio" name="m_rate" value="沒參與或不清楚">沒參與或不清楚</label>
+      </div>
+      <p class="sub" id="l_m_adj">哪裡可以調整？<small>可複選</small></p>
+      <div class="opts" role="group" aria-labelledby="l_m_adj" data-key="m_adj">
+        <label class="opt"><input type="checkbox" name="m_adj" value="維持現在就好" data-exclusive>維持現在就好</label>
+        <label class="opt"><input type="checkbox" name="m_adj" value="選曲">選曲</label>
+        <label class="opt"><input type="checkbox" name="m_adj" value="曲目順序">曲目順序</label>
+        <label class="opt"><input type="checkbox" name="m_adj" value="歌曲數量">歌曲數量</label>
+        <label class="opt wide"><input type="checkbox" name="m_adj" value="演唱與演奏安排">演唱與演奏安排</label>
+        <label class="opt"><input type="checkbox" name="m_adj" value="音響與音量">音響與音量</label>
+        <label class="opt wide"><input type="checkbox" name="m_adj" value="歌詞或導賞說明">歌詞或導賞說明</label>
+      </div>
+      <label class="more"><span>建議的歌曲或調整方式</span>
+        <textarea name="m_note" maxlength="500"></textarea>
+      </label>
+    </fieldset>
+
+    <fieldset>
+      <legend>2. 茶</legend>
+      <p class="sub" id="l_t_rate">整體感覺<small>選一個</small></p>
+      <div class="opts" role="radiogroup" aria-labelledby="l_t_rate" data-key="t_rate">
+        <label class="opt"><input type="radio" name="t_rate" value="很合適">很合適</label>
+        <label class="opt"><input type="radio" name="t_rate" value="大致合適">大致合適</label>
+        <label class="opt"><input type="radio" name="t_rate" value="還可以">還可以</label>
+        <label class="opt"><input type="radio" name="t_rate" value="需要調整">需要調整</label>
+        <label class="opt"><input type="radio" name="t_rate" value="很需要調整">很需要調整</label>
+        <label class="opt wide"><input type="radio" name="t_rate" value="沒參與或不清楚">沒參與或不清楚</label>
+      </div>
+      <p class="sub" id="l_t_adj">哪裡可以調整？<small>可複選</small></p>
+      <div class="opts" role="group" aria-labelledby="l_t_adj" data-key="t_adj">
+        <label class="opt"><input type="checkbox" name="t_adj" value="維持現在就好" data-exclusive>維持現在就好</label>
+        <label class="opt"><input type="checkbox" name="t_adj" value="茶款選擇">茶款選擇</label>
+        <label class="opt"><input type="checkbox" name="t_adj" value="茶食搭配">茶食搭配</label>
+        <label class="opt"><input type="checkbox" name="t_adj" value="茶食份量">茶食份量</label>
+        <label class="opt"><input type="checkbox" name="t_adj" value="奉茶時機">奉茶時機</label>
+        <label class="opt wide"><input type="checkbox" name="t_adj" value="泡茶與奉茶動線">泡茶與奉茶動線</label>
+        <label class="opt"><input type="checkbox" name="t_adj" value="茶的介紹">茶的介紹</label>
+      </div>
+      <label class="more"><span>茶款建議</span>
+        <textarea name="t_note_tea" maxlength="500"></textarea>
+      </label>
+      <label class="more"><span>茶食建議</span>
+        <textarea name="t_note_snack" maxlength="500"></textarea>
+      </label>
+    </fieldset>
+
+    <fieldset>
+      <legend>3. 對話</legend>
+      <p class="sub" id="l_d_rate">整體感覺<small>選一個</small></p>
+      <div class="opts" role="radiogroup" aria-labelledby="l_d_rate" data-key="d_rate">
+        <label class="opt"><input type="radio" name="d_rate" value="很合適">很合適</label>
+        <label class="opt"><input type="radio" name="d_rate" value="大致合適">大致合適</label>
+        <label class="opt"><input type="radio" name="d_rate" value="還可以">還可以</label>
+        <label class="opt"><input type="radio" name="d_rate" value="需要調整">需要調整</label>
+        <label class="opt"><input type="radio" name="d_rate" value="很需要調整">很需要調整</label>
+        <label class="opt wide"><input type="radio" name="d_rate" value="沒參與或不清楚">沒參與或不清楚</label>
+      </div>
+      <p class="sub" id="l_d_mode">交流模式<small>選一個</small></p>
+      <div class="opts" role="radiogroup" aria-labelledby="l_d_mode" data-key="d_mode">
+        <label class="opt"><input type="radio" name="d_mode" value="維持原模式">維持原模式</label>
+        <label class="opt"><input type="radio" name="d_mode" value="小幅調整">小幅調整</label>
+        <label class="opt"><input type="radio" name="d_mode" value="需要大幅調整">需要大幅調整</label>
+        <label class="opt wide"><input type="radio" name="d_mode" value="沒參與或不清楚">沒參與或不清楚</label>
+      </div>
+      <p class="sub" id="l_d_time">交流時間<small>選一個</small></p>
+      <div class="opts" role="radiogroup" aria-labelledby="l_d_time" data-key="d_time">
+        <label class="opt"><input type="radio" name="d_time" value="延長">延長</label>
+        <label class="opt"><input type="radio" name="d_time" value="維持">維持</label>
+        <label class="opt"><input type="radio" name="d_time" value="精簡">精簡</label>
+        <label class="opt wide"><input type="radio" name="d_time" value="沒參與或不清楚">沒參與或不清楚</label>
+      </div>
+      <p class="sub" id="l_d_adj">哪些地方可以加強？<small>可複選</small></p>
+      <div class="opts" role="group" aria-labelledby="l_d_adj" data-key="d_adj">
+        <label class="opt"><input type="checkbox" name="d_adj" value="開場引導">開場引導</label>
+        <label class="opt"><input type="checkbox" name="d_adj" value="分組與人數">分組與人數</label>
+        <label class="opt"><input type="checkbox" name="d_adj" value="交流題目">交流題目</label>
+        <label class="opt"><input type="checkbox" name="d_adj" value="帶領方式">帶領方式</label>
+        <label class="opt wide"><input type="checkbox" name="d_adj" value="讓不想發言的人也自在">讓不想發言的人也自在</label>
+        <label class="opt"><input type="checkbox" name="d_adj" value="收尾">收尾</label>
+      </div>
+      <label class="more"><span>建議怎麼調整</span>
+        <textarea name="d_note" maxlength="500"></textarea>
+      </label>
+    </fieldset>
+
+    <fieldset>
+      <legend>4. 主題課程</legend>
+      <h3>中醫養生</h3>
+      <p class="sub" id="l_c1_rate" data-label="中醫養生・整體感覺">整體感覺<small>選一個</small></p>
+      <div class="opts" role="radiogroup" aria-labelledby="l_c1_rate" data-key="c1_rate">
+        <label class="opt"><input type="radio" name="c1_rate" value="很合適">很合適</label>
+        <label class="opt"><input type="radio" name="c1_rate" value="大致合適">大致合適</label>
+        <label class="opt"><input type="radio" name="c1_rate" value="還可以">還可以</label>
+        <label class="opt"><input type="radio" name="c1_rate" value="需要調整">需要調整</label>
+        <label class="opt"><input type="radio" name="c1_rate" value="很需要調整">很需要調整</label>
+        <label class="opt wide"><input type="radio" name="c1_rate" value="沒參與或不清楚">沒參與或不清楚</label>
+      </div>
+      <p class="sub" id="l_c1_adj" data-label="中醫養生・哪裡可以調整？">哪裡可以調整？<small>可複選</small></p>
+      <div class="opts" role="group" aria-labelledby="l_c1_adj" data-key="c1_adj">
+        <label class="opt"><input type="checkbox" name="c1_adj" value="維持現在就好" data-exclusive>維持現在就好</label>
+        <label class="opt"><input type="checkbox" name="c1_adj" value="內容深淺">內容深淺</label>
+        <label class="opt"><input type="checkbox" name="c1_adj" value="時間長短">時間長短</label>
+        <label class="opt"><input type="checkbox" name="c1_adj" value="互動或實作">互動或實作</label>
+        <label class="opt wide"><input type="checkbox" name="c1_adj" value="與整場活動的銜接">與整場活動的銜接</label>
+      </div>
+      <h3>太極中庸之道</h3>
+      <p class="sub" id="l_c2_rate" data-label="太極中庸之道・整體感覺">整體感覺<small>選一個</small></p>
+      <div class="opts" role="radiogroup" aria-labelledby="l_c2_rate" data-key="c2_rate">
+        <label class="opt"><input type="radio" name="c2_rate" value="很合適">很合適</label>
+        <label class="opt"><input type="radio" name="c2_rate" value="大致合適">大致合適</label>
+        <label class="opt"><input type="radio" name="c2_rate" value="還可以">還可以</label>
+        <label class="opt"><input type="radio" name="c2_rate" value="需要調整">需要調整</label>
+        <label class="opt"><input type="radio" name="c2_rate" value="很需要調整">很需要調整</label>
+        <label class="opt wide"><input type="radio" name="c2_rate" value="沒參與或不清楚">沒參與或不清楚</label>
+      </div>
+      <p class="sub" id="l_c2_adj" data-label="太極中庸之道・哪裡可以調整？">哪裡可以調整？<small>可複選</small></p>
+      <div class="opts" role="group" aria-labelledby="l_c2_adj" data-key="c2_adj">
+        <label class="opt"><input type="checkbox" name="c2_adj" value="維持現在就好" data-exclusive>維持現在就好</label>
+        <label class="opt"><input type="checkbox" name="c2_adj" value="內容深淺">內容深淺</label>
+        <label class="opt"><input type="checkbox" name="c2_adj" value="時間長短">時間長短</label>
+        <label class="opt"><input type="checkbox" name="c2_adj" value="互動或實作">互動或實作</label>
+        <label class="opt wide"><input type="checkbox" name="c2_adj" value="與整場活動的銜接">與整場活動的銜接</label>
+      </div>
+      <label class="more"><span>兩堂課的建議</span>
+        <textarea name="c_note" maxlength="500"></textarea>
+      </label>
+    </fieldset>
+
+    <h2>第二部分｜籌備與團隊</h2>
+    <fieldset>
+      <legend>5. 籌備流程，哪裡下次可以調整？</legend>
+      <p class="sub" id="l_p_adj">籌備流程<small>可複選</small></p>
+      <div class="opts" role="group" aria-labelledby="l_p_adj" data-key="p_adj">
+        <label class="opt"><input type="checkbox" name="p_adj" value="都很順" data-exclusive>都很順</label>
+        <label class="opt"><input type="checkbox" name="p_adj" value="時間規劃">時間規劃</label>
+        <label class="opt"><input type="checkbox" name="p_adj" value="事前溝通">事前溝通</label>
+        <label class="opt"><input type="checkbox" name="p_adj" value="流程設計">流程設計</label>
+        <label class="opt"><input type="checkbox" name="p_adj" value="場地與器材">場地與器材</label>
+        <label class="opt"><input type="checkbox" name="p_adj" value="餐食住宿安排">餐食住宿安排</label>
+        <label class="opt"><input type="checkbox" name="p_adj" value="交通接送">交通接送</label>
+      </div>
+      <label class="more"><span>想多說一點</span>
+        <textarea name="p_note" maxlength="500"></textarea>
+      </label>
+    </fieldset>
+
+    <fieldset>
+      <legend>6. 這次的分工，你的觀察是？</legend>
+      <p class="sub" id="l_w_obs">分工觀察<small>可複選</small></p>
+      <div class="opts one" role="group" aria-labelledby="l_w_obs" data-key="w_obs">
+        <label class="opt wide"><input type="checkbox" name="w_obs" value="分工清楚、人手剛好" data-exclusive>分工清楚、人手剛好</label>
+        <label class="opt wide"><input type="checkbox" name="w_obs" value="有些工作不清楚由誰負責">有些工作不清楚由誰負責</label>
+        <label class="opt"><input type="checkbox" name="w_obs" value="人手不夠">人手不夠</label>
+        <label class="opt wide"><input type="checkbox" name="w_obs" value="工作集中在少數人身上">工作集中在少數人身上</label>
+        <label class="opt wide"><input type="checkbox" name="w_obs" value="需要支援時找不到人">需要支援時找不到人</label>
+      </div>
+      <label class="more"><span>想多說一點</span>
+        <textarea name="w_note" maxlength="500"></textarea>
+      </label>
+    </fieldset>
+
+    <fieldset>
+      <legend>7. 下次想保留什麼？最想改哪一件事？</legend>
+      <label class="more"><span>哪些做法很好，下次想保留？</span>
+        <textarea name="keep" maxlength="500"></textarea>
+      </label>
+      <label class="more"><span>下次最想改的一件事是什麼？你建議怎麼改？</span>
+        <textarea name="change" maxlength="500"></textarea>
+      </label>
+    </fieldset>
+
+    <div class="submit">
+    <div class="hp" aria-hidden="true"><label>此欄請留空<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+    <p class="privacy">本問卷不詢問姓名與聯絡方式。回覆會透過 Google 服務寄給淨善樂人並存成試算表，只用來改進下一次相聚。請不要在文字欄填寫個人資料。夥伴人數不多，具體的描述可能讓人認出你，請斟酌寫法。</p>
+    <button type="submit" id="send">送出我的回饋</button>
+    <p id="msg" role="status" aria-live="polite"></p>
+    <button type="button" class="ghost" id="copy" hidden>複製我的回答</button>
+    </div>
+    </div>
+  </form>
+
+  <section id="done" hidden tabindex="-1">
+    <h1>收到了，謝謝你 🙏</h1>
+    <p>這一趟辛苦了。<br>下一次，我們一起讓相聚更好。</p>
+  </section>
+
+  <footer>以音樂療癒世界．Music Heals the World</footer>
+</main>
+
+<script>
+// ▼ 部署 Apps Script 後，把「網頁應用程式網址」（結尾是 /exec）貼在引號中間
+const ENDPOINT = "https://script.google.com/macros/s/AKfycbxOCmaNGUJ6ros-lNfP32VV-Svs3eVAfujW822aMZecF0TyV0HwJTXpbnu-qAkxn-ug/exec";
+const EVENT = "dongho_staff";
+
+const $ = id => document.getElementById(id);
+const form = $("form"), send = $("send"), msg = $("msg"), copy = $("copy");
+const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+const submissionId = newId(); // 同一次填寫重送時，收件端用它擋重複
+if (!ENDPOINT) $("preview").hidden = false;
+
+// 帶 data-exclusive 的選項（例如「維持現在就好」）與同組其他項目互斥
+form.addEventListener("change", e => {
+  const t = e.target;
+  if (t.type !== "checkbox" || !t.checked) return;
+  form.querySelectorAll('input[name="' + t.name + '"]').forEach(box => {
+    if (box !== t && (t.hasAttribute("data-exclusive") || box.hasAttribute("data-exclusive"))) box.checked = false;
+  });
+});
+
+const fieldNames = () => [...new Set([...form.querySelectorAll("input[type=radio],input[type=checkbox],textarea")].map(el => el.name))];
+function hasAnswer(data) { return fieldNames().some(k => data.getAll(k).some(v => v.trim())); }
+
+// 複製用：只列出有填的題目
+function asText() {
+  const data = new FormData(form), lines = ["東河雅集工作人員回饋"];
+  fieldNames().forEach(k => {
+    const value = data.getAll(k).map(v => v.trim()).filter(Boolean).join("、");
+    if (!value) return;
+    const el = form.querySelector('[name="' + k + '"]');
+    const card = el.closest("fieldset").querySelector("legend").textContent.trim();
+    const label = el.tagName === "TEXTAREA" ? el.closest("label").querySelector("span").textContent
+      : ($("l_" + k).dataset.label || $("l_" + k).firstChild.textContent);
+    lines.push(card + "｜" + label + "：" + value);
+  });
+  return lines.join("\n");
+}
+
+copy.addEventListener("click", async () => {
+  const text = asText();
+  try { await navigator.clipboard.writeText(text); msg.textContent = "已複製，可以貼給邀請你的人。"; }
+  catch (_) { msg.textContent = "無法自動複製，請長按下面文字複製：\n\n" + text; }
+});
+
+let sending = false;
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  if (sending) return;
+  const data = new FormData(form);
+  copy.hidden = true;
+  if (!hasAnswer(data)) { msg.textContent = "還沒有填任何一題，點一題再送出就可以了。"; return; }
+  if (!ENDPOINT) { msg.textContent = "預覽模式：沒有寄出任何資料。"; return; }
+
+  data.append("event", EVENT);
+  data.append("id", submissionId);
+  sending = true; send.disabled = true; send.textContent = "送出中…"; msg.textContent = "";
+  const abort = new AbortController();
+  const timer = setTimeout(() => abort.abort(), 20000);
+  try {
+    const res = await fetch(ENDPOINT, { method: "POST", body: new URLSearchParams(data), signal: abort.signal });
+    const out = await res.json();
+    if (!out.ok) throw new Error("rejected");
+    form.hidden = true; $("done").hidden = false; $("done").focus(); scrollTo(0, 0);
+  } catch (_) {
+    msg.textContent = "這次沒能確認送出成功，你填的內容還在。可以再按一次送出，或複製回答傳給邀請你的人。";
+    copy.hidden = false;
+    send.disabled = false; send.textContent = "再送一次";
+  } finally {
+    clearTimeout(timer); sending = false;
+  }
+});
+</script>
+</body>
+</html>
