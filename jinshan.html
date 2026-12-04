@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>金山雅集回饋｜淨善樂人</title>
+<style>
+  :root{--bg:#1b1718;--card:#262021;--line:#4a3e33;--gold:#d9b184;--text:#f4eee6;--sub:#c3b8ab;--seal:#e60012}
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--text);font:17px/1.75 "Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif}
+  main{max-width:600px;margin:0 auto;padding:24px 16px 40px}
+  header{text-align:center;padding:8px 0 18px;border-bottom:1px solid var(--line)}
+  .brand{color:var(--sub);font-size:14px;letter-spacing:.3em;margin:0}
+  h1{font-family:"Noto Serif TC","PMingLiU",serif;color:var(--gold);font-size:25px;line-height:1.5;margin:8px 0 0}
+  h1 span{display:inline-block}
+  .intro p{margin:14px 0 0}
+  .notice{border:1px dashed var(--gold);border-radius:10px;padding:10px 14px;margin:16px 0 0;font-size:15px}
+  fieldset{border:1px solid var(--line);background:var(--card);border-radius:14px;margin:18px 0 0;padding:6px 14px 14px;min-width:0}
+  legend{float:left;width:100%;padding:8px 0 6px;font-weight:700;color:var(--gold)}
+  legend small{display:block;font-weight:400;color:var(--sub);font-size:14px}
+  .opts{clear:both;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+  .opts.one{grid-template-columns:1fr}
+  label.opt{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer}
+  label.opt:has(input:checked){border-color:var(--gold);background:#3a2f24}
+  label.opt input{width:20px;height:20px;flex:none;margin:0;accent-color:var(--gold)}
+  .more{display:block;margin-top:12px;font-size:15px;color:var(--sub)}
+  textarea{display:block;width:100%;margin-top:6px;min-height:76px;padding:10px 12px;font:inherit;font-size:16px;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:10px;resize:vertical}
+  :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .hp{position:absolute;left:-9999px}
+  .privacy{color:var(--sub);font-size:14px;margin:18px 0 0}
+  button{display:block;width:100%;min-height:52px;margin-top:14px;font:inherit;font-weight:700;border-radius:12px;border:0;background:var(--gold);color:#221b14;cursor:pointer}
+  button:disabled{opacity:.6;cursor:wait}
+  button.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+  #msg{margin-top:12px;white-space:pre-wrap}
+  #done{text-align:center;padding:48px 0}
+  footer{text-align:center;color:var(--sub);font-size:13px;margin-top:30px;letter-spacing:.08em}
+  [hidden]{display:none!important}
+  .opt.wide{grid-column:1/-1}
+  /* 寬螢幕雙欄：題號由左到右、由上到下；手機維持單欄 */
+  @media (min-width:760px){
+    main{max-width:1120px;padding:12px 20px 20px}
+    header{padding:0 0 10px}
+    h1{font-size:23px;margin-top:2px}
+    header h1 br{display:none}
+    .intro{display:grid;grid-template-columns:1fr 1fr;column-gap:24px;font-size:16px}
+    .intro p{margin-top:8px}
+    .questions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}
+    .questions>fieldset{margin-top:12px;padding-bottom:12px}
+    .opts{grid-template-columns:repeat(auto-fit,minmax(158px,1fr))}
+    .opts.one{grid-template-columns:repeat(auto-fit,minmax(194px,1fr))}
+    label.opt{padding:6px 10px;gap:8px}
+    .more{margin-top:8px}
+    textarea{min-height:56px}
+    .submit{align-self:center;padding-top:12px}
+    .submit .privacy{margin-top:0}
+    footer{margin-top:14px}
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="brand">淨善樂人</p>
+    <h1><span>《金山銀山．</span><span>盡在濟公葫蘆寶》</span><br>相聚回饋</h1>
+  </header>
+
+  <form id="form" novalidate>
+    <div class="intro">
+      <p>謝謝你來到金山，陪我們度過有茶、有歌、有對話的午後。🍵</p>
+      <p>回到日常之後，不曉得有沒有哪個片刻，還留在你心裡？</p>
+      <p>這裡有 5 個小問題，大多點一點就好。不用寫名字，想跳過就跳過。</p>
+      <p>你的話會幫我們把下一次準備得更好；若想引用，我們會先問過你。🙏</p>
+    </div>
+    <p class="notice" id="preview" hidden>預覽模式：收件功能尚未設定，現在按送出不會寄出任何資料。</p>
+
+    <div class="questions">
+    <fieldset>
+      <legend>1. 這次相聚，你的感覺是？<small>選一個</small></legend>
+      <div class="opts one">
+        <label class="opt"><input type="radio" name="q1" value="很喜歡">很喜歡</label>
+        <label class="opt"><input type="radio" name="q1" value="喜歡">喜歡</label>
+        <label class="opt"><input type="radio" name="q1" value="還可以">還可以</label>
+        <label class="opt"><input type="radio" name="q1" value="有點可惜">有點可惜</label>
+        <label class="opt"><input type="radio" name="q1" value="不太適合我">不太適合我</label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>2. 什麼最留在你心裡？<small>可複選</small></legend>
+      <div class="opts">
+        <label class="opt"><input type="checkbox" name="q2" value="珍稀老茶">珍稀老茶</label>
+        <label class="opt"><input type="checkbox" name="q2" value="聖歌演唱">聖歌演唱</label>
+        <label class="opt wide"><input type="checkbox" name="q2" value="跟濟公話佛學智慧">跟濟公話佛學智慧</label>
+      </div>
+      <label class="more">想多說一句也很好
+        <textarea name="q2_note" maxlength="500"></textarea>
+      </label>
+    </fieldset>
+
+    <fieldset>
+      <legend>3. 下一次，哪裡可以讓你更自在？<small>可複選</small></legend>
+      <div class="opts">
+        <label class="opt"><input type="checkbox" name="q3" value="都很好">都很好</label>
+        <label class="opt"><input type="checkbox" name="q3" value="時間安排">時間安排</label>
+        <label class="opt"><input type="checkbox" name="q3" value="場地">場地</label>
+        <label class="opt"><input type="checkbox" name="q3" value="交通指引">交通指引</label>
+        <label class="opt"><input type="checkbox" name="q3" value="現場照顧">現場照顧</label>
+        <label class="opt"><input type="checkbox" name="q3" value="交流方式">交流方式</label>
+      </div>
+      <label class="more">想多說一句也很好
+        <textarea name="q3_note" maxlength="500"></textarea>
+      </label>
+    </fieldset>
+
+    <fieldset>
+      <legend>4. 下次還有相聚，你會想來嗎？<small>選一個</small></legend>
+      <div class="opts one">
+        <label class="opt wide"><input type="radio" name="q4" value="想來，也想帶朋友">想來，也想帶朋友</label>
+        <label class="opt"><input type="radio" name="q4" value="想來">想來</label>
+        <label class="opt"><input type="radio" name="q4" value="看時間和主題">看時間和主題</label>
+        <label class="opt"><input type="radio" name="q4" value="暫時不會">暫時不會</label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>5. 下一次，你想聊聊哪一種關係？<small>可複選</small></legend>
+      <div class="opts">
+        <label class="opt"><input type="checkbox" name="q5" value="跟自己">跟自己</label>
+        <label class="opt"><input type="checkbox" name="q5" value="伴侶">伴侶</label>
+        <label class="opt"><input type="checkbox" name="q5" value="親子">親子</label>
+        <label class="opt"><input type="checkbox" name="q5" value="朋友和同事">朋友和同事</label>
+        <label class="opt"><input type="checkbox" name="q5" value="跟金錢">跟金錢</label>
+      </div>
+      <label class="more">其他想聊的
+        <textarea name="q5_note" maxlength="500"></textarea>
+      </label>
+    </fieldset>
+
+    <div class="submit">
+    <div class="hp" aria-hidden="true"><label>此欄請留空<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+    <p class="privacy">本問卷不詢問姓名與聯絡方式。回覆會透過 Google 服務寄給淨善樂人並存成試算表，只用來改進下一次相聚。請不要在文字欄填寫個人資料。</p>
+    <button type="submit" id="send">送出我的回饋</button>
+    <p id="msg" role="status" aria-live="polite"></p>
+    <button type="button" class="ghost" id="copy" hidden>複製我的回答</button>
+    </div>
+    </div>
+  </form>
+
+  <section id="done" hidden tabindex="-1">
+    <h1>收到了，謝謝你 🙏</h1>
+    <p>願這份相聚的溫暖，陪你回到日常。<br>下一次，期待再與你以茶為伴、以歌為引。</p>
+  </section>
+
+  <footer>以音樂療癒世界．Music Heals the World</footer>
+</main>
+
+<script>
+// ▼ 部署 Apps Script 後，把「網頁應用程式網址」（結尾是 /exec）貼在引號中間
+// ▼ 部署新版收件程式後，把網頁應用程式網址（結尾是 /exec）貼在引號中間
+const ENDPOINT = "https://script.google.com/macros/s/AKfycbxOCmaNGUJ6ros-lNfP32VV-Svs3eVAfujW822aMZecF0TyV0HwJTXpbnu-qAkxn-ug/exec";
+const EVENT = "jinshan";
+
+const $ = id => document.getElementById(id);
+const form = $("form"), send = $("send"), msg = $("msg"), copy = $("copy");
+const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+const submissionId = newId(); // 同一次填寫重送時，收件端用它擋重複
+if (!ENDPOINT) $("preview").hidden = false;
+
+// 「都很好」與其他改進項目互斥
+form.addEventListener("change", e => {
+  const t = e.target;
+  if (t.name !== "q3" || !t.checked) return;
+  form.querySelectorAll('input[name="q3"]').forEach(box => {
+    if (box !== t && (t.value === "都很好" || box.value === "都很好")) box.checked = false;
+  });
+});
+
+const KEYS = ["q1", "q2", "q2_note", "q3", "q3_note", "q4", "q5", "q5_note"];
+function hasAnswer(data) { return KEYS.some(k => data.getAll(k).some(v => v.trim())); }
+
+function asText() {
+  const data = new FormData(form);
+  const line = k => data.getAll(k).map(v => v.trim()).filter(Boolean).join("、") || "（略過）";
+  return ["金山雅集回饋",
+    "1. 感覺：" + line("q1"),
+    "2. 留在心裡：" + line("q2") + "／" + line("q2_note"),
+    "3. 更自在：" + line("q3") + "／" + line("q3_note"),
+    "4. 再相聚：" + line("q4"),
+    "5. 想聊的關係：" + line("q5") + "／" + line("q5_note")].join("\n");
+}
+
+copy.addEventListener("click", async () => {
+  const text = asText();
+  try { await navigator.clipboard.writeText(text); msg.textContent = "已複製，可以貼給邀請你的人。"; }
+  catch (_) { msg.textContent = "無法自動複製，請長按下面文字複製：\n\n" + text; }
+});
+
+let sending = false;
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  if (sending) return;
+  const data = new FormData(form);
+  copy.hidden = true;
+  if (!hasAnswer(data)) { msg.textContent = "還沒有填任何一題，點一題再送出就可以了。"; return; }
+  if (!ENDPOINT) { msg.textContent = "預覽模式：沒有寄出任何資料。"; return; }
+
+  data.append("event", EVENT);
+  data.append("id", submissionId);
+  sending = true; send.disabled = true; send.textContent = "送出中…"; msg.textContent = "";
+  const abort = new AbortController();
+  const timer = setTimeout(() => abort.abort(), 20000);
+  try {
+    const res = await fetch(ENDPOINT, { method: "POST", body: new URLSearchParams(data), signal: abort.signal });
+    const out = await res.json();
+    if (!out.ok) throw new Error("rejected");
+    form.hidden = true; $("done").hidden = false; $("done").focus(); scrollTo(0, 0);
+  } catch (_) {
+    msg.textContent = "這次沒能確認送出成功，你填的內容還在。可以再按一次送出，或複製回答傳給邀請你的人。";
+    copy.hidden = false;
+    send.disabled = false; send.textContent = "再送一次";
+  } finally {
+    clearTimeout(timer); sending = false;
+  }
+});
+</script>
+</body>
+</html>
